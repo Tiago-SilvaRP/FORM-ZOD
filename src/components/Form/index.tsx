@@ -102,8 +102,9 @@ export const Form = () => {
         hover:bg-gray-700
           disabled:opacity-50
         disabled:hover:bg-gray-800
-        "
-      >Cadastre-se</button>
+        ">
+          Cadastre-se
+      </button>
     </form>
   );
 };
