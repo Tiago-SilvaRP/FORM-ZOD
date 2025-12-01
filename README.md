@@ -93,6 +93,8 @@ Os dados validados são enviados para uma API local (localhost:3000/users). (FAK
 
 Ao digitar email inválido → mostra erro
 
+Ao digitar telefone com menos de 10 digitos ou mais de 11 digitos -> mostra erro
+
 Senha com menos de 6 caracteres → erro
 
 Confirmar senha diferente → erro
