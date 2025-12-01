@@ -1,13 +1,15 @@
-import "./form.css";
 import { z } from "zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ErrorMessage } from "./ErrorMessage";
+import { Label } from "../LabelForm";
+import { InputForm } from "../InputForm";
 
 const registerUseFormSchema = z.object({
   email: z.email("Preencha o e-mail corretamente!").min(1, "O e-mail é obrigatório!"),
   password: z.string().min(6, "A senha deve ter no mínimo 6 caracteres!"),
   confirmPassword: z.string().min(6, "A confirmação de senha deve ter no mínimo 6 caracteres!"),
-}).refine(data => data.password === data.confirmPassword, {    //FEITO O REFINE PARA VERIFICAR SE OS CAMPOS DE SENHA E CONFIRMAÇÃO DE SENHA SÃO IGUAIS
+}).refine(data => data.password === data.confirmPassword, {
   message: "As senhas não coincidem!",
   path: ["confirmPassword"],
 });
@@ -37,44 +39,53 @@ export const Form = () => {
   };
 
   return (
-    <form className="container" onSubmit={handleSubmit(onSubmit)}>
-      <label htmlFor="email">E-mail</label>
-      <input
+    <form
+      className="flex flex-col align-start bg-gray-900 p-8 rounded-lg"
+      onSubmit={handleSubmit(onSubmit)}>
+      <Label
+        htmlFor="email">
+        E-mail
+      </Label>
+      <InputForm
         type="email"
         id="email"
         placeholder="Informe seu email"
         {...register("email")}
       />
 
-      {errors?.email && (
-        <p>{errors?.email?.message}</p>
-      )}
+      <ErrorMessage message={errors?.email?.message} />
 
-      <label htmlFor="password">Senha</label>
-      <input
+      <Label htmlFor="password">Senha</Label>
+      <InputForm
         type="password"
         id="password"
         placeholder="Informe sua Senha"
         {...register("password")}
       />
 
-      {errors?.password?.message && (
-        <p>{errors?.password?.message}</p>
-      )}
+      <ErrorMessage message={errors?.password?.message} />
 
-      <label htmlFor="confirmPassword">Confirmar senha</label>
-      <input
+      <Label htmlFor="confirmPassword">Confirmar senha</Label>
+      <InputForm
         type="password"
         id="confirmPassword"
         placeholder="Confirme sua Senha"
         {...register("confirmPassword")}
       />
 
-      {errors?.confirmPassword?.message && (
-        <p>{errors?.confirmPassword?.message}</p>
-      )}
+      <ErrorMessage message={errors?.confirmPassword?.message} />
 
-      <button type="submit" disabled={isSubmitting}>Cadastre-se</button>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="
+        text-white mt-2.5 p-2 bg-gray-800 rounded-lg cursor-pointer
+          transition-all duration-300 ease-in-out
+        hover:bg-gray-700
+          disabled:opacity-50
+        disabled:hover:bg-gray-800
+        "
+      >Cadastre-se</button>
     </form>
   );
 };
