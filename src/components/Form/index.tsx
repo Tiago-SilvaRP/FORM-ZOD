@@ -6,9 +6,14 @@ import { Label } from "../LabelForm";
 import { InputForm } from "../InputForm";
 
 const registerUseFormSchema = z.object({
-  email: z.email("Preencha o e-mail corretamente!").min(1, "O e-mail é obrigatório!"),
+  email: z.email("Preencha o e-mail corretamente!")
+    .min(1, "O e-mail é obrigatório!"),
+  phone: z.string().min(10, "O telefone deve ter no mínimo 10 caracteres!")
+    .max(11, "O telefone deve ter no máximo 11 caracteres!")
+    .regex(/^\d+$/, "O telefone deve conter apenas números!"),
   password: z.string().min(6, "A senha deve ter no mínimo 6 caracteres!"),
-  confirmPassword: z.string().min(6, "A confirmação de senha deve ter no mínimo 6 caracteres!"),
+  confirmPassword: z.string()
+    .min(6, "A confirmação de senha deve ter no mínimo 6 caracteres!"),
 }).refine(data => data.password === data.confirmPassword, {
   message: "As senhas não coincidem!",
   path: ["confirmPassword"],
@@ -54,6 +59,19 @@ export const Form = () => {
       />
 
       <ErrorMessage message={errors?.email?.message} />
+
+      <Label
+        htmlFor="telefone">
+        Telefone
+      </Label>
+      <InputForm
+        type="text"
+        id="phone"
+        placeholder="Informe seu telefone"
+        {...register("phone")}
+      />
+
+      <ErrorMessage message={errors?.phone?.message} />
 
       <Label htmlFor="password">Senha</Label>
       <InputForm
